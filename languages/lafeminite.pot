@@ -113,11 +113,11 @@ msgid "Elementor"
 msgstr ""
 
 #: samples/dependencies.php:48
-msgid "Vamtam Elementor Integration (B)"
+msgid "Minimal Elementor Integration (B)"
 msgstr ""
 
 #: samples/dependencies.php:57
-msgid "Vamtam Importers (E)"
+msgid "Minimal Importers (E)"
 msgstr ""
 
 #: samples/dependencies.php:68
@@ -269,7 +269,7 @@ msgid ""
 msgstr ""
 
 #: vamtam/admin/classes/admin.php:55
-msgid "VamTam theme resources: "
+msgid "Minimal theme resources: "
 msgstr ""
 
 #: vamtam/admin/classes/admin.php:58
@@ -434,7 +434,7 @@ msgid "Continue with theme setup."
 msgstr ""
 
 #. Author of the plugin/theme
-msgid "VamTam"
+msgid "Minimal"
 msgstr ""
 
 #: vamtam/admin/classes/purchase-helper.php:125
@@ -624,7 +624,7 @@ msgid ""
 msgstr ""
 
 #: vamtam/admin/helpers/base.php:62
-msgid "There were some some errors with your Vamtam theme setup:"
+msgid "There were some some errors with your Minimal theme setup:"
 msgstr ""
 
 #: vamtam/classes/class-tgm-plugin-activation.php:340

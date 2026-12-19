@@ -45,7 +45,7 @@ function vamtam_register_required_plugins() {
 		),
 
 		array(
-			'name'     => esc_html__( 'Vamtam Elementor Integration (B)', 'lafeminite' ),
+			'name'     => esc_html__( 'Minimal Elementor Integration (B)', 'lafeminite' ),
 			'slug'     => 'vamtam-elementor-integration-b',
 			'source'   => VAMTAM_PLUGINS . 'vamtam-elementor-integration-b.zip',
 			'required' => true,
@@ -54,7 +54,7 @@ function vamtam_register_required_plugins() {
 		),
 
 		array(
-			'name'     => esc_html__( 'Vamtam Importers (E)', 'lafeminite' ),
+			'name'     => esc_html__( 'Minimal Importers (E)', 'lafeminite' ),
 			'slug'     => 'vamtam-importers-e',
 			'source'   => VAMTAM_PLUGINS . 'vamtam-importers-e.zip',
 			'required' => true,

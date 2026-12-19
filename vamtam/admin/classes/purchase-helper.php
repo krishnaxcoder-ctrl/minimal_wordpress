@@ -121,7 +121,10 @@ class VamtamPurchaseHelper extends VamtamAjax {
 	}
 
 	public static function admin_menu() {
-		add_menu_page( esc_html__( 'VamTam', 'lafeminite' ), esc_html__( 'VamTam', 'lafeminite' ), 'edit_theme_options', 'vamtam_theme_setup', array( __CLASS__, 'page' ), '', 2 );
+		add_menu_page( esc_html__( 'Minimal', 'lafeminite' ), esc_html__( 'Minimal', 'lafeminite' ), 'edit_theme_options', 'vamtam_theme_setup', array( __CLASS__, 'page' ), '', 2 );
+		// WordPress builds submenu hook names (e.g. "vamtam_page_vamtam_theme_help") from the
+		// top-level menu title. Keep the original prefix so the existing hooks and styles still match.
+		$GLOBALS['admin_page_hooks']['vamtam_theme_setup'] = 'vamtam';
 		add_submenu_page( 'vamtam_theme_setup', esc_html__( 'Dashboard', 'lafeminite' ), esc_html__( 'Dashboard', 'lafeminite' ), 'edit_theme_options', 'vamtam_theme_setup', array( __CLASS__, 'page' ) );
 		remove_submenu_page('vamtam_theme_setup','vamtam_theme_setup');
 		add_submenu_page( 'vamtam_theme_setup', esc_html__( 'Dashboard', 'lafeminite' ), esc_html__( 'Dashboard', 'lafeminite' ), 'edit_theme_options', 'vamtam_theme_setup', array( __CLASS__, 'page' ) );

@@ -59,7 +59,7 @@ function vamtam_validate_install() {
 				global $vamtam_errors;
 				?>
 					<div class="updated fade error" style="background: #FEF2F2; border: 1px solid #DFB8BB; color: #666;"><p>
-						<?php esc_html_e( 'There were some some errors with your Vamtam theme setup:', 'lafeminite' )?>
+						<?php esc_html_e( 'There were some some errors with your Minimal theme setup:', 'lafeminite' )?>
 						<ul>
 							<?php foreach ( $vamtam_errors as $error ) : ?>
 								<li><?php echo esc_html( $error ) ?></li>
