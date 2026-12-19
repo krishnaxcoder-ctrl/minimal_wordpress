@@ -69,3 +69,12 @@ function vamtam_customizer_font_weights( $weights, $font ) {
 }
 add_filter( 'vamtam_customizer_font_weights', 'vamtam_customizer_font_weights', 10, 2 );
 
+
+// Header alignment fix for Elementor 3.24+ / 4.x: the kit's default widget spacing
+// adds a bottom margin to every widget except the last in a column, which pushes
+// those header widgets above the vertical centre line. The header was designed
+// with no widget spacing, so remove it inside the header location only.
+function vamtam_header_alignment_fix() {
+	wp_add_inline_style( 'vamtam-front-all', '.elementor-location-header .elementor-widget:not(:last-child){margin-bottom:0}' );
+}
+add_action( 'wp_enqueue_scripts', 'vamtam_header_alignment_fix', 1000 );
