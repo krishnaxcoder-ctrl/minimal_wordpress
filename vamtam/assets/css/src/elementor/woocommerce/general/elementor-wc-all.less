@@ -1,0 +1,74 @@
+/*
+    WC Styles shared accross all pages (pure WC pages + Elementor pages).
+*/
+body.woocommerce {
+	.woocommerce-error,
+	.woocommerce-info,
+	.woocommerce-message {
+		background-color: var(--vamtam-accent-color-5);
+		margin: 1em 0;
+		border: 1px solid;
+		padding: 20px 30px;
+		border-bottom-width: 3px;
+	}
+	.woocommerce-info {
+		border-color: #1e85be;
+	}
+	.woocommerce-info::before {
+		color: #1e85be;
+	}
+	.woocommerce-message {
+		border-color: #8fae1b;
+	}
+	.woocommerce-message::before {
+		color: #8fae1b;
+	}
+	.woocommerce-error {
+		border-color: #b81c23;
+	}
+	.woocommerce-error::before {
+		color: #b81c23;
+	}
+
+
+	.woocommerce-error .button,
+	.woocommerce-info .button,
+	.woocommerce-message .button,
+	&.woocommerce-page .woocommerce-error .button,
+	&.woocommerce-page .woocommerce-info .button,
+	&.woocommerce-page .woocommerce-message .button {
+		font-size: 80%;
+	}
+
+	.woocommerce-result-count {
+		margin: 0;
+		line-height: 2em;
+	}
+
+	.woocommerce-message {
+		&::before {
+			display: none;
+		}
+	}
+
+	&,
+	&.woocommerce-page {
+		table.shop_table_responsive tr:first-of-type td::before {
+			font-weight: normal;
+		}
+	}
+}
+
+.woocommerce {
+	ul.products li.product .price ins {
+		font-weight: inherit;
+	}
+}
+
+body.woocommerce.woocommerce-cart .vamtam-woocommerce-cart-form-wrapper .vamtam-cart-collaterals .cart-collaterals .cart_totals table.shop_table .order-total :is(th, td strong),
+body.woocommerce.woocommerce-checkout form.checkout.woocommerce-checkout .col2-set .col-2 .woocommerce-checkout-review-order table.shop_table .order-total :is(th, td strong),
+.woocommerce table.shop_table_responsive tr td::before, .woocommerce-page table.shop_table_responsive tr td::before {
+	font-weight: 600;
+}
+
+

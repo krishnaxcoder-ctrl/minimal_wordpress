@@ -1,0 +1,35 @@
+.elementor-widget-nav-menu {
+	&.vamtam-has-theme-widget-styles {
+		.sub-arrow {
+			padding-left: 0px;
+
+			i.fas {
+				padding-left: 6px;
+			}
+		}
+
+		.elementor-menu-toggle {
+			i {
+				font-family: 'theme-icons' !important;
+
+				&:before {
+					content: "\e905" !important;
+				}
+			}
+
+			&:focus {
+				outline: none;
+			}
+		}
+
+		ul.elementor-nav-menu--dropdown a {
+			&, &:focus, &:hover {
+				border-left: 0;
+			}
+		}
+
+		html.ios-safari & li {
+			outline: 0 !important;
+		}
+	}
+}
