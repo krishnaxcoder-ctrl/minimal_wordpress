@@ -78,3 +78,11 @@ function vamtam_header_alignment_fix() {
 	wp_add_inline_style( 'vamtam-front-all', '.elementor-location-header .elementor-widget:not(:last-child){margin-bottom:0}' );
 }
 add_action( 'wp_enqueue_scripts', 'vamtam_header_alignment_fix', 1000 );
+
+// Popup close button fix for newer Elementor: the close icon is now an inline <svg>
+// (the theme only styled the old <i> font icon), so it rendered with no size and sat
+// underneath the popup content, leaving popups with no visible or clickable close button.
+function vamtam_popup_close_button_fix() {
+	wp_add_inline_style( 'vamtam-front-all', '.dialog-widget .dialog-close-button{z-index:10}.dialog-widget .dialog-close-button svg{width:1em;height:1em;display:block}' );
+}
+add_action( 'wp_enqueue_scripts', 'vamtam_popup_close_button_fix', 1000 );
