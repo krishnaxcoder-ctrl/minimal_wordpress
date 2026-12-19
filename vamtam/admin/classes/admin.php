@@ -52,7 +52,7 @@ class VamtamAdmin {
 		if ( did_action( 'load-update-core.php' ) || did_action( 'load-themes.php' ) ) {
 			echo '<div class="notice notice-success is-dismissible"><p><strong>';
 ;
-			esc_html_e( 'VamTam theme resources: ', 'lafeminite' );
+			esc_html_e( 'Minimal theme resources: ', 'lafeminite' );
 			echo '</strong>';
 			echo '<a href="https://vamtam.com/child-themes" target="_blank">';
 			esc_html_e( 'Sample child themes', 'lafeminite' );

@@ -189,7 +189,7 @@ const styles = ( api, $ ) => {
 				if ( type in change_handler_by_type ) {
 					setting.bind( change_handler_by_type[ type ] );
 				} else {
-					console.error( `VamTam Customzier: Missing handler for option type ${type} - option ${opt_name}` );
+					console.error( `Minimal Customizer: Missing handler for option type ${type} - option ${opt_name}` );
 					window.wpvval = setting;
 				}
 			} );

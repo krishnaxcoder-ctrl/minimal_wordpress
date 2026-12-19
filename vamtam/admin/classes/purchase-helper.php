@@ -21,6 +21,7 @@ class VamtamPurchaseHelper extends VamtamAjax {
 		add_filter( 'admin_body_class', array( __CLASS__, 'vamtam_admin_body_class' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'admin_menu' ), 9 );
 		add_action( 'admin_menu', array( __CLASS__, 'admin_menu_1'), 11 );
+		add_action( 'load-toplevel_page_vamtam_theme_setup', array( __CLASS__, 'redirect_setup_page' ) );
 
 		add_action( 'after_setup_theme', array( __CLASS__, 'after_setup_theme' ) );
 		add_action( 'admin_init', array( __CLASS__, 'admin_init' ) );
@@ -121,10 +122,30 @@ class VamtamPurchaseHelper extends VamtamAjax {
 	}
 
 	public static function admin_menu() {
-		add_menu_page( esc_html__( 'VamTam', 'lafeminite' ), esc_html__( 'VamTam', 'lafeminite' ), 'edit_theme_options', 'vamtam_theme_setup', array( __CLASS__, 'page' ), '', 2 );
+		add_menu_page( esc_html__( 'Minimal', 'lafeminite' ), esc_html__( 'Minimal', 'lafeminite' ), 'edit_theme_options', 'vamtam_theme_setup', array( __CLASS__, 'page' ), '', 2 );
+		// WordPress builds submenu hook names (e.g. "vamtam_page_vamtam_theme_help") from the
+		// top-level menu title. Keep the original prefix so the existing hooks and styles still match.
+		$GLOBALS['admin_page_hooks']['vamtam_theme_setup'] = 'vamtam';
 		add_submenu_page( 'vamtam_theme_setup', esc_html__( 'Dashboard', 'lafeminite' ), esc_html__( 'Dashboard', 'lafeminite' ), 'edit_theme_options', 'vamtam_theme_setup', array( __CLASS__, 'page' ) );
 		remove_submenu_page('vamtam_theme_setup','vamtam_theme_setup');
 		add_submenu_page( 'vamtam_theme_setup', esc_html__( 'Dashboard', 'lafeminite' ), esc_html__( 'Dashboard', 'lafeminite' ), 'edit_theme_options', 'vamtam_theme_setup', array( __CLASS__, 'page' ) );
+	}
+
+	/**
+	 * The registration step is hidden: send the theme's setup dashboard straight to the
+	 * plugin installer, or to the demo import once all required plugins are installed.
+	 */
+	public static function redirect_setup_page() {
+		$tgmpa = isset( $GLOBALS['tgmpa'] ) ? call_user_func( array( get_class( $GLOBALS['tgmpa'] ), 'get_instance' ) ) : null;
+
+		if ( isset( $tgmpa ) && ! empty( $tgmpa->page_hook ) && VamtamPluginManager::get_required_plugins_status() !== 'success' ) {
+			$target = 'tgmpa-install-plugins';
+		} else {
+			$target = 'vamtam_theme_setup_import_content';
+		}
+
+		wp_safe_redirect( admin_url( 'admin.php?page=' . $target ) );
+		exit;
 	}
 
 	public static function admin_menu_1() {
@@ -295,9 +316,8 @@ class VamtamPurchaseHelper extends VamtamAjax {
 
 	public static function dashboard_navigation()
 	{
-		$theme_name = strtoupper( wp_get_theme()->get_template() );
+		$theme_name = strtoupper( wp_get_theme( get_template() )->get( 'Name' ) );
 		$theme_version = VamtamFramework::get_version();
-		$valid_key = Version_Checker::is_valid_purchase_code();
 		$plugin_status = VamtamPluginManager::get_required_plugins_status();
 		$content_imported = ! ! get_option( 'vamtam_last_import_map', false );
 
@@ -316,13 +336,6 @@ class VamtamPurchaseHelper extends VamtamAjax {
 				<span id="vamtam-ts-greeter-ver"><?php echo sprintf( esc_html__( 'VER. %s', 'lafeminite' ), $theme_version ); ?></span>
 			</div>
 			<ul>
-				<li class="<?php echo esc_attr( $cur_route === 'toplevel_page_' . $routes[0] ? 'is-active' : '' ); ?>" >
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $routes[0] ) ); ?>">
-						<svg class="ts-icon" xmlns="http://www.w3.org/2000/svg" width="21" height="30" viewBox="0 0 21 30"><path fill-rule="evenodd" d="M2.4 11.3l-.1.1V6.5C2.5 2.7 5.5 0 9.6 0h.2c2.3 0 5 0 7.1 2.1 2.3 2.2 2 5.8 1.9 8.8v.6c-.8-.8-1.6-1.4-2.5-2V6.8l-.1-.1a3.2 3.2 0 0 0 0-.3L16 6v-.2l-.1-.3v-.2h-.1V5a4.3 4.3 0 0 0-.3-.5 1.7 1.7 0 0 0-.2-.3.7.7 0 0 0-.1-.1l-.2-.2c-1.4-1.4-2.7-1.4-5.3-1.4h-.2C6.9 2.5 5 4 4.9 6.5v3.1l-.6.3-.1.1-1 .6-.1.2H3l-.6.5zM10.5 30A10.5 10.5 0 0 1 0 19.9a9 9 0 0 1 2.5-6.4 11.4 11.4 0 0 1 8.3-3.7c1.3 0 2.6.3 3.9.8A10.5 10.5 0 0 1 21 20c.1 5.3-4.7 10-10.5 10.1zm0-12.3c-.9 0-1.6.7-1.6 1.6 0 .5.3 1 .8 1.3v1.9h1.6v-1.9c.5-.2.9-.8.9-1.3 0-1-.8-1.6-1.7-1.6z"/></svg>
-						<span><?php echo esc_html__( 'Register' , 'lafeminite' ); ?></span>
-						<span class="vamtam-step-status <?php echo esc_attr( $valid_key ? 'success' : 'error' ); ?>"></span>
-					</a>
-				</li>
 				<?php $tgmpa_instance 	= call_user_func( array( get_class( $GLOBALS['tgmpa'] ), 'get_instance' ) ); ?>
 				<?php if ( isset( $tgmpa_instance ) && isset( $tgmpa_instance->page_hook ) ) : ?>
 					<li class="<?php echo esc_attr( $cur_route === 'vamtam_page_' . $routes[1] ? 'is-active' : '' ); ?>" >
@@ -341,7 +354,6 @@ class VamtamPurchaseHelper extends VamtamAjax {
 					</a>
 				</li>
 			</ul>
-			<img id="vamtam-human-menu" src="<?php echo esc_attr( VAMTAM_ADMIN_ASSETS_URI . 'images/vamtam-human-admin.svg' ); ?>"></img>
 			<a id="vamtam-hs-btn" class="<?php echo esc_attr( $cur_route === 'vamtam_page_' . $routes[3] ? 'is-active' : ''); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=' . $routes[3] ) ); ?>">
 				<svg class="ts-icon" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><path fill-rule="evenodd" d="M9.5 7.8L5.2 3.6a15 15 0 0 1 19.6 0l-4.3 4.2a9 9 0 0 0-11 0zm16.9-2.6a15 15 0 0 1 0 19.6l-4.2-4.3a9 9 0 0 0 0-11l4.2-4.3zM7.8 20.5l-4.2 4.3a15 15 0 0 1 0-19.6l4.2 4.3a9 9 0 0 0 0 11zm12.7 1.7l4.3 4.2a15 15 0 0 1-19.6 0l4.3-4.2a9 9 0 0 0 11 0z"/></svg>
 				<span><?php echo esc_html__( 'Help & Support' , 'lafeminite' ); ?></span>

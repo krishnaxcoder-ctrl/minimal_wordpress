@@ -45,22 +45,22 @@ function vamtam_register_required_plugins() {
 		),
 
 		array(
-			'name'     => esc_html__( 'Vamtam Elementor Integration (B)', 'lafeminite' ),
-			'slug'     => 'vamtam-elementor-integration-b',
-			'source'   => VAMTAM_PLUGINS . 'vamtam-elementor-integration-b.zip',
+			'name'     => esc_html__( 'Minimal Elementor Integration (B)', 'lafeminite' ),
+			'slug'     => 'minimal-elementor-integration-b',
+			'source'   => VAMTAM_PLUGINS . 'minimal-elementor-integration-b.zip',
 			'required' => true,
 			'category' => 'required',
 			'version'  => '1.0.0',
 		),
 
 		array(
-			'name'     => esc_html__( 'Vamtam Importers (E)', 'lafeminite' ),
-			'slug'     => 'vamtam-importers-e',
-			'source'   => VAMTAM_PLUGINS . 'vamtam-importers-e.zip',
+			'name'     => esc_html__( 'Minimal Importers (E)', 'lafeminite' ),
+			'slug'     => 'minimal-importers-e',
+			'source'   => VAMTAM_PLUGINS . 'minimal-importers-e.zip',
 			'required' => true,
 			'category' => 'required',
-			'version'  => ( $updates !== false && isset( $updates->response[ 'vamtam-importers-e/vamtam-importers.php' ] ) )
-				? $updates->response[ 'vamtam-importers-e/vamtam-importers.php' ]->new_version
+			'version'  => ( $updates !== false && isset( $updates->response[ 'minimal-importers-e/minimal-importers.php' ] ) )
+				? $updates->response[ 'minimal-importers-e/minimal-importers.php' ]->new_version
 				: '1.0.0',
 		),
 
@@ -175,6 +175,8 @@ function vamtam_tgmpa_table_data_item( $item, $plugin )
 		'vamtam-elementor-integration',
 		'vamtam-elementor-integration-b',
 		'vamtam-importers-e',
+		'minimal-elementor-integration-b',
+		'minimal-importers-e',
 		'limit-login-attempts-reloaded',
 		'updraftplus',
 		'woocommerce-bookings',

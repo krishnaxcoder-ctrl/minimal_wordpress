@@ -422,7 +422,7 @@ class VamtamEnqueues {
 
 		$cache_timestamp = VamtamFramework::get_version();
 
-		wp_enqueue_style( 'vamtam-admin', VAMTAM_ADMIN_ASSETS_URI . 'css/vamtam-admin.css' );
+		wp_enqueue_style( 'vamtam-admin', VAMTAM_ADMIN_ASSETS_URI . 'css/vamtam-admin.css', array(), filemtime( VAMTAM_ADMIN_DIR . 'assets/css/vamtam-admin.css' ) );
 		wp_enqueue_style( 'farbtastic' );
 
 		wp_enqueue_style( 'vamtam-gfonts', vamtam_get_option( 'google_fonts' ), array(), $cache_timestamp );
