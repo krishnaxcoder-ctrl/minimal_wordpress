@@ -69,3 +69,20 @@ function vamtam_customizer_font_weights( $weights, $font ) {
 }
 add_filter( 'vamtam_customizer_font_weights', 'vamtam_customizer_font_weights', 10, 2 );
 
+
+// Header alignment fix for Elementor 3.24+ / 4.x: the kit's default widget spacing
+// adds a bottom margin to every widget except the last in a column, which pushes
+// those header widgets above the vertical centre line. The header was designed
+// with no widget spacing, so remove it inside the header location only.
+function vamtam_header_alignment_fix() {
+	wp_add_inline_style( 'vamtam-front-all', '.elementor-location-header .elementor-widget:not(:last-child){margin-bottom:0}' );
+}
+add_action( 'wp_enqueue_scripts', 'vamtam_header_alignment_fix', 1000 );
+
+// Popup close button fix for newer Elementor: the close icon is now an inline <svg>
+// (the theme only styled the old <i> font icon), so it rendered with no size and sat
+// underneath the popup content, leaving popups with no visible or clickable close button.
+function vamtam_popup_close_button_fix() {
+	wp_add_inline_style( 'vamtam-front-all', '.dialog-widget .dialog-close-button{z-index:10}.dialog-widget .dialog-close-button svg{width:1em;height:1em;display:block}' );
+}
+add_action( 'wp_enqueue_scripts', 'vamtam_popup_close_button_fix', 1000 );
