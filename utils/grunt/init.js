@@ -310,10 +310,10 @@ module.exports = function(grunt) {
 			},
 			elements: {
 				options: {
-					cwd: 'vamtam/plugins/vamtam-elementor-integration-b',
+					cwd: 'vamtam/plugins/minimal-elementor-integration-b',
 					domainPath: '/languages/',
 					exclude: [ 'documentation/.*', 'build/.*' ],
-					mainFile: 'vamtam-elementor-integration.php',
+					mainFile: 'minimal-elementor-integration.php',
 					potFilename: 'vamtam-elementor-integration.pot',
 					type: 'wp-plugin',
 					updateTimestamp: true,
@@ -437,8 +437,8 @@ module.exports = function(grunt) {
 					'build/**/vamtam/plugins/**/*',
 					'!build/**/vamtam/plugins/*.php',
 
-					'!build/**/vamtam/plugins/vamtam-importers-e.zip',
-					'!build/**/vamtam/plugins/vamtam-elementor-integration-b.zip',
+					'!build/**/vamtam/plugins/minimal-importers-e.zip',
+					'!build/**/vamtam/plugins/minimal-elementor-integration-b.zip',
 
 					'build/**/node_modules',
 					'build/**/desktop.ini',
@@ -488,7 +488,7 @@ module.exports = function(grunt) {
 				src: [
 					'**/*.php',
 
-					'!vamtam/plugins/vamtam-importers-e/**',
+					'!vamtam/plugins/minimal-importers-e/**',
 
 					// not outputted as html
 					'!vamtam/plugins/vamtam-elements-*/modules/*/includes/frontend.css.php',
